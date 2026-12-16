@@ -55,9 +55,8 @@ function redact(text) {
   // Cheap substring guards skip a full regex scan when a pattern
   // cannot possibly match (a key needs its prefix, an email needs @).
   if (
-    text.includes("sk_") ||
-    text.includes("pk_") ||
-    text.includes("mfk_")
+    text.includes("_") &&
+    (text.includes("sk_") || text.includes("pk_") || text.includes("mfk_"))
   ) {
     text = text.replace(KEY_RE, "[KEY]");
   }
